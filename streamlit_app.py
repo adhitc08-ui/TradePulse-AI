@@ -109,7 +109,7 @@ def chart(data, symbol, span):
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Georgia", color="#412e20"), hovermode="x unified",
         xaxis=dict(title=None, showgrid=False, nticks=6, tickformat="%H:%M" if span=="1D" else "%d %b"),
-        yaxis=dict(title=None, gridcolor="#39231425", zeroline=False,
+        yaxis=dict(title=None, gridcolor="rgba(57,35,20,0.145)", zeroline=False,
                    range=[close.min()-margin, close.max()+margin]),
         uirevision=symbol+span,
     )
