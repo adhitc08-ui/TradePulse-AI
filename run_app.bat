@@ -1,4 +1,6 @@
 @echo off
 cd /d "%~dp0"
-"C:\Users\adhit\anaconda3\python.exe" -m streamlit run streamlit_app.py
-pause
+set "PY=python"
+if exist ".venv\Scripts\python.exe" set "PY=.venv\Scripts\python.exe"
+"%PY%" -m streamlit run streamlit_app.py --server.address localhost
+if errorlevel 1 pause

@@ -1,51 +1,23 @@
-# 📈 TradePulse AI
+# TradePulse AI
 
-**TradePulse AI** is a machine learning–powered stock recommendation web application that provides **Buy / Sell / Hold** signals using live market data and technical indicators.
+A Streamlit stock explorer with a searchable list of 49 stocks from India, the US and other markets. You can also enter a Yahoo Finance symbol such as INFY.NS, MSFT or 7203.T.
 
-The project is built as an end-to-end ML application with a clean fintech-style UI using **Streamlit**.
+## Run locally
 
----
+Use Python 3.12 or 3.13 and a virtual environment. From the project directory on Windows:
 
-## 🚀 Features
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\run_app.bat
+```
 
-- 📊 Live stock data fetched from Yahoo Finance  
-- 🤖 Machine Learning–based Buy / Sell / Hold predictions  
-- 📉 Interactive stock price charts (last 6 months)  
-- 🎯 Technical indicators (MA_5, MA_20, Daily Return)  
-- 💻 Clean, responsive fintech-style UI  
+On other systems, activate the environment, install requirements.txt and run `python -m streamlit run streamlit_app.py`.
 
----
+## Market data
 
-## 🧠 How It Works
+The open page polls Yahoo Finance every minute. The 1D chart uses one-minute bars, 5D uses five-minute bars, and longer ranges use daily bars. Times follow the exchange. Quotes may be delayed and the most recent bar may be from a previous session. Percentage change compares the first and last displayed adjusted closes.
 
-1. User enters a stock ticker (e.g. `AAPL`, `TSLA`, `RELIANCE.NS`)
-2. Live market data is fetched using **yfinance**
-3. Technical indicators are computed:
-   - 5-day Moving Average
-   - 20-day Moving Average
-   - Daily Returns
-4. A trained ML classification model predicts:
-   - **BUY**
-   - **SELL**
-   - **HOLD**
-5. Results and price trends are displayed interactively
+The existing logistic regression model uses the latest daily return and 5-day and 20-day moving averages from six months of adjusted prices, independent of the chart range. Outputs are educational, not financial advice. The model has not been validated for every market.
 
----
-
-## 🛠 Tech Stack
-
-- **Python**
-- **Scikit-learn**
-- **Pandas & NumPy**
-- **Streamlit**
-- **Plotly**
-- **Yahoo Finance API**
-
----
-
-## ▶️ Run Locally
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/adhitc08-ui/TradePulse-AI.git
-cd TradePulse-AI
+The Folvra-inspired layout uses original generated artwork, CSS scroll transitions and Plotly. No separate frontend build is required.
