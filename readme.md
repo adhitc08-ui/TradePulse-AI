@@ -21,3 +21,11 @@ The open page polls Yahoo Finance every minute. The 1D chart uses one-minute bar
 The existing logistic regression model uses the latest daily return and 5-day and 20-day moving averages from six months of adjusted prices, independent of the chart range. Outputs are educational, not financial advice. The model has not been validated for every market.
 
 The Folvra-inspired layout uses original generated artwork, CSS scroll transitions and Plotly. No separate frontend build is required.
+
+## Scroll scene and chart assistant
+
+Scroll down from the top to move the bull, bear, coin and skyline independently. Scroll up to reverse. Click the illustration or Explore to skip straight to the ledger. Browsers without CSS scroll timelines and devices with reduced motion enabled show a still illustration.
+
+Open **Ask TradePulse** below the signal. Try "What was the high and low?", "How much did it change?" or "What is the signal?" Answers use local rules and the selected chart data. No API key is needed. The last three exchanges per ticker and range stay in session memory.
+
+Keep scene.py, assistant_panel.py, both PNG files, style.css, stock_model.pkl and .streamlit/config.toml alongside the app in their original locations. To update an existing checkout, extract the archive into the project root and overwrite matching files. Keep your .git directory and local environment.

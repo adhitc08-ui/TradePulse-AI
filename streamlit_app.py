@@ -1,4 +1,5 @@
-import base64
+from assistant_panel import chat
+from scene import scene
 from html import escape
 from pathlib import Path
 import pickle
@@ -11,11 +12,6 @@ import yfinance as yf
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="TradePulse AI", page_icon="📈", layout="wide")
-
-
-@st.cache_data
-def cover():
-    return base64.b64encode((ROOT / "market.png").read_bytes()).decode("ascii")
 
 
 def html(markup):
@@ -76,10 +72,12 @@ def load_model():
 
 
 def show_signal(daily):
+    if daily is None:
+        return None, None
     df = add_features(daily)
     if len(daily) < 25 or df.empty:
         st.info("The model needs at least 25 trading days.")
-        return
+        return None, None
     features = df[["MA_5", "MA_20", "Daily_Return"]].iloc[-1:]
     prediction = load_model().predict(features)[0]
     signal = {1: "Buy", -1: "Sell"}.get(prediction, "Hold")
@@ -88,6 +86,7 @@ def show_signal(daily):
     <div><small>5-day average</small>{df.MA_5.iloc[-1]:,.2f}</div>
     <div><small>20-day average</small>{df.MA_20.iloc[-1]:,.2f}</div>
     </div>""")
+    return signal, df.iloc[-1]
 
 
 def chart(data, symbol, span):
@@ -145,8 +144,9 @@ def market():
         daily, _ = quotes(symbol, *RANGES["6M"])
     except Exception:
         st.info("Daily prices are unavailable for the signal.")
-        return
-    show_signal(daily)
+        daily = None
+    signal, features = show_signal(daily)
+    chat(symbol, span, prices, currency, signal, features)
 
 
 html("<style>" + (ROOT / "style.css").read_text(encoding="utf-8") + "</style>")
@@ -158,14 +158,7 @@ html(f"""
   <a href="#method" target="_self">Method</a>
   <a class="jump" href="#analyze" target="_self">Explore ↘</a>
 </nav>
-<div class="cover">
-  <div class="title"><em>The</em><h1>TradePulse</h1></div>
-  <a href="#analyze" target="_self" class="scene" aria-label="Explore market charts">
-    <img alt="An engraved bull and bear facing a gold coin above New York"
-         src="data:image/png;base64,{cover()}">
-  </a>
-</div>
-<div class="folio"><small>01 / Market edition</small><a href="#analyze" target="_self">Follow the markets ↓</a></div>
+{scene()}
 <div id="analyze"><em>Market ledger</em><small>Yahoo Finance · Refreshes every minute<br>Quotes may be delayed</small></div>
 """)
 market()
